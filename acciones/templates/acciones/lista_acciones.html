@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gestión de Acciones Tributarias</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f7f6; }
+        .container { background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-top: 0; }
+        .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn-new { background-color: #0d47a1; color: white; padding: 10px 15px; border: none; border-radius: 5px; text-decoration: none; font-weight: bold; }
+        .btn-edit { color: #2196f3; text-decoration: none; margin-right: 10px; }
+        .btn-delete { color: #f44336; text-decoration: none; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #e6e6e6; color: #333; }
+        tr:hover { background-color: #f1f1f1; }
+        .status-pendiente { background-color: #fff9c4; border: 1px solid #ffeb3b; color: #c08700; padding: 4px 8px; border-radius: 4px; font-size: 0.9em; }
+        .status-finalizada { background-color: #c8e6c9; border: 1px solid #4caf50; color: #1b5e20; padding: 4px 8px; border-radius: 4px; font-size: 0.9em; }
+        .status-en-revision { background-color: #e3f2fd; border: 1px solid #2196f3; color: #0d47a1; padding: 4px 8px; border-radius: 4px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gestión de Acciones Tributarias</h1>
+
+        <div class="header-actions">
+            <a href="{% url 'acciones:crear_accion' %}" class="btn-new">+ Nueva Acción</a>
+            <input type="search" placeholder="Buscar">
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre de acción</th>
+                    <th>Categoría</th>
+                    <th>Estado</th>
+                    <th>Responsable</th>
+                    <th>Fecha de inicio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for accion in acciones %}
+                <tr>
+                    <td>{{ accion.nombre }}</td>
+                    <td>{{ accion.categoria }}</td>
+                    <td>
+                        {% if accion.estado == 'Pendiente' %}
+                            <span class="status-pendiente">{{ accion.estado }}</span>
+                        {% elif accion.estado == 'Finalizada' %}
+                            <span class="status-finalizada">{{ accion.estado }}</span>
+                        {% elif accion.estado == 'En_revision' %}
+                            <span class="status-en-revision">En revisión</span>
+                        {% else %}
+                            <span>{{ accion.estado }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ accion.responsable.username }}</td>
+                    <td>{{ accion.fecha_inicio|date:"d/m/Y" }}</td>
+                    <td>
+                        <a href="{% url 'acciones:editar_accion' accion.id %}" class="btn-edit">Editar</a>
+                        <a href="{% url 'acciones:eliminar_accion' accion.id %}" class="btn-delete">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">No hay acciones registradas en el sistema.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

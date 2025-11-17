@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reportes y Estadísticas</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f7f6; }
+        .container { background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 600px; margin: 20px auto; }
+        h1 { color: #333; margin-top: 0; }
+
+        /* Estilos para el Gráfico Circular */
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            /* CSS Conic Gradient para el gráfico */
+            background-image: conic-gradient(
+                #2196f3 {{ porc_en_proceso }}%, 
+                #ff9800 0 {{ porc_pendientes }}%, 
+                #4caf50 0 {{ porc_finalizadas }}%
+            );
+            margin: 20px auto;
+            border: 2px solid #ccc;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .legend-item { display: flex; align-items: center; }
+        .color-box { width: 15px; height: 15px; margin-right: 8px; border-radius: 3px; }
+        .summary { text-align: center; font-size: 1.2em; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Reportes y Estadísticas</h1>
+
+        <div class="summary">
+            <strong>Total de acciones: {{ total_acciones }}</strong>
+        </div>
+
+        <div class="pie-chart"></div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="color-box" style="background-color: #ff9800;"></span>
+                Pendientes ({{ porc_pendientes|floatformat:0 }}%)
+            </div>
+            <div class="legend-item">
+                <span class="color-box" style="background-color: #2196f3;"></span>
+                En proceso ({{ porc_en_proceso|floatformat:0 }}%)
+            </div>
+            <div class="legend-item">
+                <span class="color-box" style="background-color: #4caf50;"></span>
+                Finalizadas ({{ porc_finalizadas|floatformat:0 }}%)
+            </div>
+        </div>
+
+        <hr style="margin-top: 30px;">
+        <a href="{% url 'acciones:lista_acciones' %}">Volver al Listado</a>
+    </div>
+</body>
+</html>
